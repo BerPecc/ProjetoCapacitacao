@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <cstdint>
+#include "ESP32Servo.h"
 
 namespace PINS{
     enum class PONTE_H : std::uint8_t {
@@ -12,5 +13,9 @@ namespace PINS{
         TB_BIN1 = 3,
         TB_BIN2 = 11,
         TB_PWMB = 10
+    };
+
+    enum class SERVOMOTOR : std::uint8_t {
+        pinSG90 = 18
     };
 }

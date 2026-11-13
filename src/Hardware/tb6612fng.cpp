@@ -16,6 +16,8 @@ Ponte_h::Ponte_h(uint8_t pin_pwm, uint8_t pin_in1, uint8_t pin_in2){
 
     ledcSetup(this->pwm_channel, 10000, 8);
     ledcAttachPin(this->pwm, this->pwm_channel);
+    //Se atentar se no ini o framework está no 6.5.0, caso contrario o ledcSetup não
+    //vai funcionar
 };
 
 void Ponte_h::parar(){
