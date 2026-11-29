@@ -1,5 +1,3 @@
-#pragma once
-
 #include "./Hardware/sg90.hpp"
 
 Servomotor::Servomotor(uint8_t pin){
@@ -10,7 +8,7 @@ Servomotor::Servomotor(uint8_t pin){
 }
 
 void Servomotor::attack(int angle){
-    angle = constrain(angle, 0, 80); //limitado a 0 e 80 graus  
+    angle = constrain(angle, CONTROLE::SERVO_MIN, CONTROLE::SERVO_MAX); //limitado ao curso seguro de 0 a 80 graus
     this->servo.write(angle); //move o servo instantaneamente
 }
 

@@ -1,11 +1,10 @@
-#pragma once
-
 #include "./Hardware/tb6612fng.hpp"
 
-Ponte_h::Ponte_h(uint8_t pin_pwm, uint8_t pin_in1, uint8_t pin_in2){
+Ponte_h::Ponte_h(uint8_t pin_pwm, uint8_t pin_in1, uint8_t pin_in2, uint8_t pwm_channel){
     this->pwm = pin_pwm;
     this->in1 = pin_in1;
     this->in2 = pin_in2;
+    this->pwm_channel = pwm_channel;
     this->stby = static_cast<uint8_t>(PINS::PONTE_H::TB_STBY);
     
     pinMode(this->pwm, OUTPUT);
